@@ -257,6 +257,9 @@ That's only the default; see [Make it yours](#make-it-yours-styles-looks-and-for
 **Gemini TTS** (default): the narrator voice reads slowly with a documentary style prompt, then is sped to 1.25x,
 pauses capped, pace checked per passage (`voice.py --pace`). Other voices with `YTF_VOICE`.
 
+**Kokoro** (free, runs on your computer, no key): `python tools/kokoro_voice.py --install`, then `--sample` to pick a
+voice and `--compare` to choose how lively it reads. Steps in [`references/voice.md`](references/voice.md).
+
 **Your own voice or another TTS** (ElevenLabs, OpenAI, Azure, CapCut, your microphone): write the script with
 Claude, record or generate it, then hand it over in whichever shape you have:
 ```bash
@@ -323,6 +326,7 @@ engine/                  the film engine (copied into each project's tools/)
   signature.py, wr.py    faces that act, comic pages, stamps, tags, photos, footnotes, rays, haze
   kit.py, sketch.py, stages.py   labels, pages, maps, pen strokes, drawing order
   voice.py, import_voice.py      narration (Gemini TTS / your own audio) + word timings
+  kokoro_voice.py                free narration with Kokoro, no key
   music.py, walla.py     score and crowd murmur (Gemini)
   look.py                the engine looks (YTF_LOOK, look.json): grade, grain, ink, paper, accent, fonts
   flow.py, story_check.py   story-flow checks: held pictures, batch seams; dates, seams and the drive in the script

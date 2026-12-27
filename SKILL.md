@@ -52,7 +52,7 @@ macOS/Linux, `REPO\.venv\Scripts\python.exe` on Windows. Always run engine comma
 | Research | web search, verified fact list with sources; flag what can't be confirmed | `OUTLINE.md` |
 | Images | the user's image tool, from Claude's guide | `IMAGE_GUIDE.md` (+ `IMAGE_PROMPTS.jsonl` for the API), `incoming/` |
 | Script | Claude, **written from the image guide**, one `##` passage per beat, `[SHOTS: …]` notes | `SCRIPT.md` |
-| Voice | Gemini TTS (voice Orus, read slowly → 1.25x, pauses capped) **or** the user's audio via `import_voice.py` | `tools/voice.py`, `tools/import_voice.py` |
+| Voice | Gemini TTS (voice Orus, read slowly → 1.25x, pauses capped) **or** Kokoro (free, no key) **or** the user's audio via `import_voice.py` | `tools/voice.py`, `tools/kokoro_voice.py`, `tools/import_voice.py` |
 | Word timings | Whisper: mlx-whisper (Apple Silicon) or faster-whisper (Windows/Intel/Linux) | `voice/<batch>_words.json` |
 | Music | Lyria (Gemini API), one cue per section, **or** the user's licensed tracks | `tools/music.py` → `audio/music/` |
 | Film engine | Python (OpenCV, Pillow, NumPy, SciPy), no After Effects | `tools/film.py`, `fx2.py`, `seq.py`, `signature.py`, `wr.py`, `kit.py` |
@@ -94,7 +94,8 @@ are in `.env` (project first, then REPO): `GEMINI_API_KEY`, `YTF_CHANNEL`, voice
    `references/storytelling.md` (retell, 15%, but/therefore, no stacked explainers, 5–7 spoken dates, show → draw). **No length cap**: tell the story fully and
    unhurried (~150 words a minute; Chadwick: 1,780 words → 12 min). End with the user's like/follow line.
 5. **Voice**: Gemini (`voice.py --test` first, then batches; `--pace` and `SPEEDS` so every batch sits at ~140–160
-   wpm) or the user's audio (`import_voice.py --full | --passages | --batches`). Set `BATCHES` (4–7 passages, ~65–100 s
+   wpm), Kokoro, free and without a key (`kokoro_voice.py`, then `import_voice.py --passages takes/`: `references/voice.md`,
+   route 3), or the user's audio (`import_voice.py --full | --passages | --batches`). Set `BATCHES` (4–7 passages, ~65–100 s
    each, cut mid-act where the story is moving; only 2–3 cuts on act breaks; nothing re-introduced at a batch start) and `GAPS`. Print each batch's words before writing its shots (Whisper mishears names
    and writes numbers as digits: cue on what it wrote).
 6. **Music**: 5–7 cues (`music.py`, or the user's files in `audio/music/`); map cues to batches in `final.py`'s `MUSIC`.
